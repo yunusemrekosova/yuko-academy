@@ -61,7 +61,7 @@ export async function POST(request: Request): Promise<Response> {
   const { system, user } = buildValidationPrompt(mission, proof);
 
   const response = await getAnthropicClient().messages.create({
-    model: 'claude-sonnet-4-5',
+    model: 'claude-sonnet-4-6',
     max_tokens: 400,
     temperature: 0,
     system,
@@ -73,9 +73,12 @@ export async function POST(request: Request): Promise<Response> {
     return Response.json({ error: 'Unexpected response from grader.' }, { status: 500 });
   }
 
+  // Strip markdown code fences if the model wrapped the JSON
+  const rawText = firstBlock.text.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '').trim();
+
   let parsed: unknown;
   try {
-    parsed = JSON.parse(firstBlock.text);
+    parsed = JSON.parse(rawText);
   } catch {
     console.error('Grader returned non-JSON:', firstBlock.text);
     return Response.json({ error: 'Grader returned an unreadable response.' }, { status: 500 });
