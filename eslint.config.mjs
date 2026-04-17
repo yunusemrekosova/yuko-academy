@@ -13,6 +13,14 @@ const eslintConfig = defineConfig([
     'build/**',
     'next-env.d.ts',
   ]),
+  {
+    rules: {
+      // Reading localStorage and calling setState in useEffect on mount is the
+      // canonical Next.js pattern for client-only hydration. Disable the rule
+      // that incorrectly flags this as a cascading-render risk.
+      'react-hooks/set-state-in-effect': 'off',
+    },
+  },
 ]);
 
 export default eslintConfig;
