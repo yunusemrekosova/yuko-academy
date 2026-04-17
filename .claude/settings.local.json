@@ -3,7 +3,17 @@
     "allow": [
       "Bash(npx create-next-app@latest yuko-academy --typescript --tailwind --app --eslint --src-dir=false --import-alias=\"@/*\" --use-npm)",
       "Bash(mv yuko-academy/CLAUDE.md /tmp/CLAUDE.md)",
-      "Bash(mv yuko-academy/PLAN.md /tmp/PLAN.md)"
+      "Bash(mv yuko-academy/PLAN.md /tmp/PLAN.md)",
+      "Bash(mv /tmp/CLAUDE.md \"/c/Users/YunusEmreKosova/Downloads/yuko-academy/CLAUDE.md\")",
+      "Bash(mv /tmp/PLAN.md \"/c/Users/YunusEmreKosova/Downloads/yuko-academy/PLAN.md\")",
+      "Bash(npm run *)",
+      "Bash(npm install *)",
+      "Bash(node -e \"require\\('@anthropic-ai/sdk'\\); require\\('canvas-confetti'\\); require\\('lucide-react'\\); require\\('clsx'\\); require\\('tailwind-merge'\\); require\\('class-variance-authority'\\); console.log\\('all deps resolve'\\)\")",
+      "Bash(npx prettier *)",
+      "Bash(npx shadcn@latest init --yes --style new-york --base-color neutral)",
+      "Bash(npx shadcn@latest init --help)",
+      "Bash(npx shadcn@latest init -y)",
+      "Bash(npx shadcn@latest init -y --base radix)"
     ]
   }
 }
