@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI with YUKO Academy
 
-## Getting Started
+A gamified web app where members of the AI with YUKO community complete short missions that teach them how to use Claude.ai's newest features. Each mission sends you into Claude.ai to actually use a feature, then asks you to paste proof back. Claude grades your proof and awards XP on a pass.
 
-First, run the development server:
+## Running locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # then open .env.local and add your Anthropic API key
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Tech stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Layer | Choice |
+|---|---|
+| Framework | Next.js 14+ (App Router) |
+| Language | TypeScript (strict) |
+| Styling | Tailwind CSS |
+| UI primitives | shadcn/ui |
+| LLM | `@anthropic-ai/sdk` — `claude-sonnet-4-5` |
+| Storage | `localStorage` (no database) |
+| Deploy | Vercel |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment variables
 
-## Learn More
+| Variable | Description |
+|---|---|
+| `ANTHROPIC_API_KEY` | Your Anthropic API key — funds all validation calls |
 
-To learn more about Next.js, take a look at the following resources:
+## Full build plan
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See [PLAN.md](./PLAN.md) for the complete task breakdown, mission content, and architecture decisions.
